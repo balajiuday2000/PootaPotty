@@ -63,3 +63,6 @@ fastlane/test_output
 
 # Desktop Services Store
 .DS_Store
+
+# Secrets
+Config/
