@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		2967C53330D49396007B844A /* Backend in Frameworks */ = {isa = PBXBuildFile; productRef = 2967C53230D49396007B844A /* Backend */; };
+		2967C53830D57DE6007B844A /* Account in Frameworks */ = {isa = PBXBuildFile; productRef = 2967C53730D57DE6007B844A /* Account */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -74,6 +75,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2967C53830D57DE6007B844A /* Account in Frameworks */,
 				2967C53330D49396007B844A /* Backend in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -145,6 +147,7 @@
 			name = PootaPotty;
 			packageProductDependencies = (
 				2967C53230D49396007B844A /* Backend */,
+				2967C53730D57DE6007B844A /* Account */,
 			);
 			productName = PootaPotty;
 			productReference = 2967C4F230D45C77007B844A /* PootaPotty.app */;
@@ -230,6 +233,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				2967C52A30D48CD7007B844A /* XCLocalSwiftPackageReference "Packages/Backend" */,
+				2967C53630D4A3E0007B844A /* XCLocalSwiftPackageReference "Packages/Account" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2967C4F330D45C77007B844A /* Products */;
@@ -626,6 +630,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Backend;
 		};
+		2967C53630D4A3E0007B844A /* XCLocalSwiftPackageReference "Packages/Account" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Account;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -633,6 +641,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2967C52A30D48CD7007B844A /* XCLocalSwiftPackageReference "Packages/Backend" */;
 			productName = Backend;
+		};
+		2967C53730D57DE6007B844A /* Account */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2967C53630D4A3E0007B844A /* XCLocalSwiftPackageReference "Packages/Account" */;
+			productName = Account;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
