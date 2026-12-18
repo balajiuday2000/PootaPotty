@@ -6,24 +6,18 @@
 //
 
 import Account
-import Backend
 import SwiftUI
 
 @main
 struct PootaPottyApp: App {
-    private let backend: Backend
-    @State private var accountStore: AccountStore
-    
-    init() {
-        self.backend = Backend(
-            url: AppConfiguration.supabaseURL,
-            key: AppConfiguration.supabasePublishableKey
-        )
-        self._accountStore = State(initialValue: AccountStore(backend: backend))
-    }
+    @State private var accountStore: AccountStore = AccountStore(
+        url: AppConfiguration.supabaseURL,
+        key: AppConfiguration.supabasePublishableKey
+    )
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView(accountStore: accountStore)
         }
     }
 }

@@ -19,8 +19,8 @@ public final class AccountStore {
     
     @ObservationIgnored private var listener: Task<Void, Never>?
     
-    public init(backend: Backend) {
-        self.backend = backend
+    public init(url: URL, key: String) {
+        self.backend = Backend(url: url, key: key)
         listener = Task { [weak self, backend] in
             for await user in backend.userChanges {
                 self?.update(with: user)
@@ -36,23 +36,23 @@ public final class AccountStore {
         }
     }
 
-    private func signIn(email: String, password: String) async throws(AccountError) {
+    func signIn(email: String, password: String) async throws(AccountError) {
         do {
             try await backend.signIn(email: email, password: password)
         } catch {
-            AccountError(error)
+            throw AccountError(error)
         }
     }
 
-    private func signUp(email: String, password: String) async throws(AccountError) {
+    func signUp(email: String, password: String) async throws(AccountError) {
         do {
             try await backend.signUp(email: email, password: password)
         } catch {
-            AccountError(error)
+            throw AccountError(error)
         }
     }
 
-    private func signOut() async {
+    func signOut() async {
         try? await backend.signOut()
     }
 }
