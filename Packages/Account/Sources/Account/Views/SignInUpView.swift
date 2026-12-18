@@ -74,11 +74,11 @@ public struct SignInUpView: View {
                                 ProgressView()
                             } else {
                                 Text(submitTitle).bold()
-                                    .foregroundStyle(.black)
                             }
                             Spacer()
                         }
                     }
+                    .foregroundStyle(.primary)
                     .disabled(!canSubmit)
                 }
                 
@@ -127,8 +127,8 @@ public struct SignInUpView: View {
                 }
             } catch {
                 errorMessage = error.errorDescription
+                submitInProgress = false
             }
-            submitInProgress = false
         }
     }
 }

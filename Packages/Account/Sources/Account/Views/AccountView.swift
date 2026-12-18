@@ -33,18 +33,19 @@ public struct AccountView: View {
                         Text("Sign Out")
                     }
                 }
-                
-            }
-            .navigationTitle("Account")
-            .confirmationDialog(
-                "Sign out of this device?", isPresented: $isConfirmingSignOut
-            ) {
-                Button(role: .destructive) {
-                    Task { await accountStore.signOut() }
-                } label: {
-                    Text("Sign Out")
+                .confirmationDialog(
+                    "Sign out of this device?",
+                    isPresented: $isConfirmingSignOut,
+                    titleVisibility: .visible
+                ) {
+                    Button(role: .destructive) {
+                        Task { await accountStore.signOut() }
+                    } label: {
+                        Text("Sign Out")
+                    }
                 }
             }
+            .navigationTitle("Account")
         }
     }
 }
